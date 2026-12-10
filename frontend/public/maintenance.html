@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>We’ll be back soon · MbareTrade AI</title>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --fg: #0b1b3f;
+        --card: #ffffff;
+        --muted: #eef2f7;
+        --muted-fg: #4b5876;
+        --primary: #072c88;
+        --primary-fg: #ffffff;
+        --accent: #e8eef9;
+        --accent-fg: #072c88;
+        --deal: #14e0a1;
+        --deal-text: #04694c;
+        --deal-wash: #e3faf2;
+        --border: #dce2ec;
+        --glow: rgba(7, 44, 136, 0.11);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #061233;
+          --fg: #e8eef9;
+          --card: #0a1a45;
+          --muted: #0f2253;
+          --muted-fg: #a7b3cb;
+          --primary: #14e0a1;
+          --primary-fg: #04122e;
+          --accent: #13285f;
+          --accent-fg: #e8eef9;
+          --deal: #14e0a1;
+          --deal-text: #14e0a1;
+          --deal-wash: #0c2f3a;
+          --border: #1e2d5a;
+          --glow: rgba(20, 224, 161, 0.12);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        position: relative;
+        overflow-x: hidden;
+      }
+      .backdrop-glow {
+        position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background: radial-gradient(90% 55% at 50% -10%, var(--glow) 0%, transparent 65%);
+      }
+      .backdrop-grid {
+        position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        opacity: 0.05;
+        background-image:
+          linear-gradient(currentColor 1px, transparent 1px),
+          linear-gradient(90deg, currentColor 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(75% 60% at 50% 30%, #000, transparent);
+        mask-image: radial-gradient(75% 60% at 50% 30%, #000, transparent);
+      }
+      header {
+        position: relative; z-index: 1;
+        height: 56px;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 20px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0;
+      }
+      .lang-group {
+        display: inline-flex; gap: 2px; padding: 2px;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: var(--muted);
+      }
+      .lang-btn {
+        border: 0; background: transparent; color: var(--muted-fg);
+        font: inherit; font-size: 12px; font-weight: 600;
+        padding: 4px 9px; border-radius: 6px; cursor: pointer;
+      }
+      .lang-btn[aria-pressed="true"] {
+        background: var(--card); color: var(--fg);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+      main {
+        position: relative; z-index: 1;
+        flex: 1; display: flex; align-items: center; justify-content: center;
+        padding: 36px 16px;
+      }
+      .card {
+        width: 100%; max-width: 576px;
+        background: color-mix(in srgb, var(--card) 96%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(7, 20, 56, 0.06);
+      }
+      .accent-bar {
+        height: 4px;
+        background: linear-gradient(90deg, #072c88 0%, #14e0a1 50%, #072c88 100%);
+      }
+      .card-body { padding: 28px 24px; }
+      @media (min-width: 640px) { .card-body { padding: 32px; } }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 5px 12px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--muted);
+        font-size: 12px; font-weight: 500;
+      }
+      .dot {
+        width: 8px; height: 8px; border-radius: 999px; background: var(--deal);
+        box-shadow: 0 0 0 0 rgba(20, 224, 161, 0.6);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(20, 224, 161, 0.6); }
+        70% { box-shadow: 0 0 0 8px rgba(20, 224, 161, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(20, 224, 161, 0); }
+      }
+      .hero { text-align: center; margin-top: 22px; }
+      .icon-badge {
+        width: 56px; height: 56px; margin: 0 auto;
+        border-radius: 16px; border: 1px solid var(--border);
+        background: var(--accent); color: var(--accent-fg);
+        display: grid; place-items: center;
+      }
+      h1 {
+        margin: 18px 0 0; font-size: clamp(22px, 4vw, 28px);
+        line-height: 1.2; letter-spacing: -0.02em; font-weight: 600;
+      }
+      .lead {
+        margin: 10px auto 0; max-width: 440px;
+        font-size: 14.5px; line-height: 1.6; color: var(--muted-fg);
+      }
+      .countdown-box {
+        margin-top: 26px; padding: 18px;
+        border-radius: 14px; border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+      }
+      .countdown-head {
+        display: flex; align-items: center; justify-content: space-between;
+        font-size: 12px; font-weight: 500; color: var(--muted-fg);
+      }
+      .tiles {
+        margin-top: 14px;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+      }
+      .tile {
+        min-width: 78px; padding: 11px 12px; text-align: center;
+        border-radius: 12px; border: 1px solid var(--border); background: var(--card);
+      }
+      .tile-val {
+        display: block;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .tile-lbl {
+        display: block; margin-top: 4px;
+        font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--muted-fg);
+      }
+      .colon {
+        font-family: ui-monospace, monospace; font-size: 22px; font-weight: 600;
+        color: var(--muted-fg); opacity: 0.55; padding-bottom: 16px;
+      }
+      .track {
+        margin-top: 16px; height: 6px; width: 100%;
+        border-radius: 999px; background: var(--border); overflow: hidden;
+      }
+      .fill {
+        height: 100%; width: 0%;
+        border-radius: 999px; background: var(--primary);
+        transition: width 0.6s linear;
+      }
+      .actions {
+        margin-top: 22px;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      }
+      .btn {
+        height: 42px; padding: 0 20px; border-radius: 10px;
+        font: inherit; font-size: 14px; font-weight: 600;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid transparent;
+      }
+      .btn-primary { background: var(--primary); color: var(--primary-fg); }
+      .btn-outline { background: transparent; color: var(--fg); border-color: var(--border); }
+      .btn:disabled { opacity: 0.6; cursor: wait; }
+      .info-grid {
+        margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+        display: grid; gap: 12px; grid-template-columns: 1fr;
+      }
+      @media (min-width: 560px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+      .info-tile {
+        display: flex; gap: 10px; padding: 12px; border-radius: 12px;
+        background: color-mix(in srgb, var(--muted) 45%, transparent);
+      }
+      .info-icon {
+        width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+        display: grid; place-items: center;
+        background: var(--deal-wash); color: var(--deal-text);
+      }
+      .info-tile strong { display: block; font-size: 12.5px; }
+      .info-tile span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--muted-fg); }
+      .telemetry {
+        margin-top: 14px; display: flex; justify-content: space-between;
+        font-size: 11.5px; color: var(--muted-fg);
+      }
+      footer {
+        position: relative; z-index: 1;
+        border-top: 1px solid var(--border);
+        padding: 12px 16px; text-align: center;
+        font-size: 12px; color: var(--muted-fg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop-glow" aria-hidden="true"></div>
+    <div class="backdrop-grid" aria-hidden="true"></div>
+
+    <header>
+      <p class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#072C88" />
+          <path d="M6 15.5L10.5 11L13.5 13.5L18 8.5" stroke="#14E0A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        MbareTrade AI
+      </p>
+      <div class="lang-group" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="sn" aria-pressed="false">SN</button>
+        <button type="button" class="lang-btn" data-lang="nd" aria-pressed="false">ND</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" role="alert" aria-labelledby="heading">
+        <div class="accent-bar" aria-hidden="true"></div>
+        <div class="card-body">
+          <div>
+            <span class="pill">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="badge">Service temporarily paused</span>
+            </span>
+          </div>
+
+          <div class="hero">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h.01" />
+                <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+                <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+                <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+                <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+                <path d="m2 2 20 20" />
+              </svg>
+            </div>
+            <h1 id="heading">Sorry for the inconvenience — we’ll be back soon</h1>
+            <p class="lead" id="body">
+              We can’t reach the MbareTrade AI server right now. This page will reconnect automatically as soon as service returns.
+            </p>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-head">
+              <span id="countdown-label">Next automatic check in</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="tiles" id="tiles" aria-live="off">
+              <div class="tile" id="tile-h" hidden>
+                <span class="tile-val" id="val-h">00</span>
+                <span class="tile-lbl" id="lbl-h">Hours</span>
+              </div>
+              <span class="colon" id="colon-h" hidden aria-hidden="true">:</span>
+              <div class="tile">
+                <span class="tile-val" id="val-m">00</span>
+                <span class="tile-lbl" id="lbl-m">Minutes</span>
+              </div>
+              <span class="colon" aria-hidden="true">:</span>
+              <div class="tile">
+                <span class="tile-val" id="val-s">15</span>
+                <span class="tile-lbl" id="lbl-s">Seconds</span>
+              </div>
+            </div>
+            <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+              <div class="fill" id="fill"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btn-retry">Check again now</button>
+            <button type="button" class="btn btn-outline" id="btn-pause">Pause auto-retry</button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="info-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong id="safe-title">Your deals &amp; account stay safe</strong>
+                <span id="safe-body">Confirmed deals and account records are never lost while offline.</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon" aria-hidden="true">↻</span>
+              <div>
+                <strong id="auto-title">Automatic reconnection</strong>
+                <span id="auto-body">Keep this tab open — we check gently in the background and return you automatically.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry">
+            <span id="last-checked">Waiting for next check</span>
+            <span id="attempt-label"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">Mbare Musika trading desk · Prices in USD or ZiG, never mixed</footer>
+
+    <script>
+      (function () {
+        var COPY = {
+          en: {
+            badge: "Service temporarily paused",
+            checking: "Checking server connection…",
+            paused: "Auto-reconnect paused",
+            heading: "Sorry for the inconvenience — we’ll be back soon",
+            body: "We can’t reach the MbareTrade AI server right now. Our team is keeping the stall ready, and this page will reconnect automatically as soon as service returns.",
+            labelAuto: "Next automatic check in",
+            labelScheduled: "Estimated return in",
+            labelPaused: "Automatic retry is paused",
+            hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+            retry: "Check again now", retrying: "Checking…",
+            pause: "Pause auto-retry", resume: "Resume auto-retry",
+            safeTitle: "Your deals & account stay safe",
+            safeBody: "Confirmed deals and account records are never lost while offline.",
+            autoTitle: "Automatic reconnection",
+            autoBody: "Keep this tab open — we check gently in the background and return you automatically.",
+            waiting: "Waiting for next check",
+            checkedAt: "Last checked at ",
+            attempt: "Check #",
+            footer: "Mbare Musika trading desk · Prices in USD or ZiG, never mixed"
+          },
+          sn: {
+            badge: "Basa rambomira zvishoma",
+            checking: "Tiri kutarisa seva…",
+            paused: "Kuedza wega kwambomira",
+            heading: "Tine urombo nedambudziko — tichadzoka munguva pfupi",
+            body: "Hatisi kukwanisa kubata seva yeMbareTrade AI parizvino. Peji rino richadzokera roga seva ichingodzoka.",
+            labelAuto: "Kutarisa kunotevera mukati me",
+            labelScheduled: "Nguva inotarisirwa yekudzoka",
+            labelPaused: "Kuedza wega kwambomira",
+            hours: "Maawa", minutes: "Maminetsi", seconds: "Masekondi",
+            retry: "Edza zvakare izvozvi", retrying: "Tiri kutarisa…",
+            pause: "Misa kuedza wega", resume: "Dzorera kuedza wega",
+            safeTitle: "Zvibvumirano neakaundi yako zvakachengetedzeka",
+            safeBody: "Zvibvumirano zvakabvumiranwa hazvirasiki seva isipo.",
+            autoTitle: "Kudzokera kwega",
+            autoBody: "Siya peji rino rakavhurika — tichakudzosa seva ichingodzoka.",
+            waiting: "Tichamirira kutarisa kunotevera",
+            checkedAt: "Kutarisa kwekupedzisira na ",
+            attempt: "Kuedza #",
+            footer: "Musika weMbare · Mitengo iri muUSD kana ZiG, hazvisanganiswi"
+          },
+          nd: {
+            badge: "Inkonzo imiswe okwesikhashana",
+            checking: "Siyahlola uxhumano lweseva…",
+            paused: "Ukuzama ngokuzenzakalela kumisiwe",
+            heading: "Siyaxolisa ngesiphazamiso — sizabuya masinyane",
+            body: "Asenelisi ukufinyelela kuseva yeMbareTrade AI okwamanje. Lelikhasi lizaxhumeka ngokwalo nxa iseva isibuyile.",
+            labelAuto: "Ukuhlola okulandelayo nge",
+            labelScheduled: "Isikhathi esilinganiselweyo sokubuya",
+            labelPaused: "Ukuzama ngokuzenzakalela kumisiwe",
+            hours: "Amahola", minutes: "Imizuzu", seconds: "Imizuzwana",
+            retry: "Hlola futhi khathesi", retrying: "Kuyahlolwa…",
+            pause: "Misa ukuzama", resume: "Qhubeka ngokuzama",
+            safeTitle: "Amadili le-akhawunti yakho kuphephile",
+            safeBody: "Amadili avunyelweneyo kakulahleki iseva ingekho.",
+            autoTitle: "Ukuxhumeka ngokuzenzakalela",
+            autoBody: "Gcina lelikhasi livuliwe — sizakubuyisela nxa iseva isibuyile.",
+            waiting: "Silinde ukuhlola okulandelayo",
+            checkedAt: "Ukuhlola kokucina ngo ",
+            attempt: "Ukuzama #",
+            footer: "Imakethe yeMbare · Intengo nge-USD kumbe nge-ZiG, kazihlanganiswa"
+          }
+        };
+
+        var SCHEDULE = [15, 30, 45, 60];
+        var params = new URLSearchParams(window.location.search);
+        var savedLang = (function () { try { return localStorage.getItem("mbaretrade.language"); } catch (e) { return null; } })();
+        var lang = COPY[savedLang] ? savedLang : "en";
+        var paused = false;
+        var busy = false;
+        var attempt = 0;
+        var lastChecked = null;
+        var isScheduled = false;
+
+        function initialWindow() {
+          var now = Date.now();
+          var until = params.get("until");
+          if (until) {
+            var parsed = Date.parse(until);
+            if (isFinite(parsed) && parsed > now) {
+              isScheduled = true;
+              return { untilMs: parsed, totalS: Math.max(1, Math.ceil((parsed - now) / 1000)) };
+            }
+          }
+          var dur = Number(params.get("in"));
+          if (isFinite(dur) && dur > 0) {
+            var s = Math.min(Math.floor(dur), 604800);
+            isScheduled = true;
+            return { untilMs: now + s * 1000, totalS: s };
+          }
+          isScheduled = false;
+          return { untilMs: now + SCHEDULE[0] * 1000, totalS: SCHEDULE[0] };
+        }
+
+        var win = initialWindow();
+        var el = function (id) { return document.getElementById(id); };
+        var pad = function (n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); };
+
+        function renderText() {
+          var c = COPY[lang];
+          document.documentElement.lang = lang;
+          el("badge").textContent = busy ? c.checking : paused ? c.paused : c.badge;
+          el("heading").textContent = c.heading;
+          el("body").textContent = c.body;
+          el("countdown-label").textContent = busy ? c.checking : paused ? c.labelPaused : isScheduled ? c.labelScheduled : c.labelAuto;
+          el("lbl-h").textContent = c.hours;
+          el("lbl-m").textContent = c.minutes;
+          el("lbl-s").textContent = c.seconds;
+          el("btn-retry").textContent = busy ? c.retrying : c.retry;
+          el("btn-pause").textContent = paused ? c.resume : c.pause;
+          el("safe-title").textContent = c.safeTitle;
+          el("safe-body").textContent = c.safeBody;
+          el("auto-title").textContent = c.autoTitle;
+          el("auto-body").textContent = c.autoBody;
+          el("footer").textContent = c.footer;
+          el("last-checked").textContent = lastChecked ? (c.checkedAt + lastChecked) : c.waiting;
+          el("attempt-label").textContent = attempt > 0 ? (c.attempt + attempt) : "";
+          document.querySelectorAll(".lang-btn").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+          });
+        }
+
+        function renderTimer() {
+          var rem = paused ? 0 : Math.max(0, Math.ceil((win.untilMs - Date.now()) / 1000));
+          var h = Math.floor(rem / 3600);
+          var m = Math.floor((rem % 3600) / 60);
+          var s = rem % 60;
+          el("tile-h").hidden = h === 0;
+          el("colon-h").hidden = h === 0;
+          el("val-h").textContent = busy ? "--" : pad(h);
+          el("val-m").textContent = busy ? "--" : pad(m);
+          el("val-s").textContent = busy ? "--" : pad(s);
+          var pct = busy ? 100 : paused ? 0 : Math.round(((win.totalS - Math.min(rem, win.totalS)) / Math.max(1, win.totalS)) * 100);
+          el("progress-pct").textContent = pct + "%";
+          el("fill").style.width = pct + "%";
+          el("bar").setAttribute("aria-valuenow", String(pct));
+          if (!paused && !busy && rem === 0) checkNow();
+        }
+
+        function checkNow() {
+          if (busy) return;
+          busy = true;
+          attempt += 1;
+          el("btn-retry").disabled = true;
+          renderText();
+          renderTimer();
+          var rawTarget = params.get("check") || "/";
+          var target = (rawTarget.startsWith("/") && !rawTarget.startsWith("//")) ? rawTarget : "/";
+          var isPreview = params.get("preview") === "1";
+          var isFile = window.location.protocol === "file:";
+          var probe = (isFile || isPreview)
+            ? new Promise(function (_, reject) { setTimeout(function () { reject(new Error("preview")); }, 500); })
+            : fetch(target, { method: "HEAD", cache: "no-store" });
+          probe.then(function (res) {
+            if (res.ok || res.status === 401 || res.status === 307 || res.status === 308) {
+              window.location.replace("/");
+              return;
+            }
+            throw new Error("status-" + res.status);
+          }).catch(function () {
+            busy = false;
+            el("btn-retry").disabled = false;
+            lastChecked = new Date().toLocaleTimeString();
+            var nextS = SCHEDULE[Math.min(attempt, SCHEDULE.length - 1)];
+            isScheduled = false;
+            win = { untilMs: Date.now() + nextS * 1000, totalS: nextS };
+            renderText();
+            renderTimer();
+          });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            lang = btn.dataset.lang;
+            try { localStorage.setItem("mbaretrade.language", lang); } catch (e) {}
+            renderText();
+          });
+        });
+        el("btn-retry").addEventListener("click", checkNow);
+        el("btn-pause").addEventListener("click", function () {
+          paused = !paused;
+          if (!paused) {
+            var nextS = SCHEDULE[Math.min(attempt, SCHEDULE.length - 1)];
+            win = { untilMs: Date.now() + nextS * 1000, totalS: nextS };
+          }
+          renderText();
+          renderTimer();
+        });
+        window.addEventListener("online", function () { if (!paused && !busy) checkNow(); });
+
+        renderText();
+        renderTimer();
+        setInterval(renderTimer, 1000);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "version": "mbare-congestion-proxy-v1",
+  "basis": "modelled",
+  "assumptions": [
+    "No public congestion, traffic or footfall data exists for Mbare Musika. Every number in this file is a hand-set proxy, not measured data.",
+    "Wholesale trading is assumed to peak in the early morning (about 05:00-08:00), when trucks unload and vendors buy stock for the day.",
+    "A smaller late-afternoon rise (about 16:00-17:00) is assumed from commuter and kombi traffic around the Mbare terminus.",
+    "Saturday is assumed busiest, Sunday quietest, and Monday slightly busier than midweek (restocking).",
+    "The market window is modelled as 04:00-18:00 in hourly slots.",
+    "Perishability classes follow general post-harvest guidance: leafy vegetables and tomatoes high; potatoes, onions and cabbage medium; dry grains and pulses low; oil, sugar and salt none.",
+    "Scoring weights (congestion 0.6, freshness 0.4) are a design choice, not an estimate.",
+    "WFP price data is monthly, so a price band older than 45 days is flagged as stale rather than quoted."
+  ],
+  "open_hour": 4,
+  "close_hour": 18,
+  "hourly": {
+    "4": "0.50", "5": "0.85", "6": "1.00", "7": "0.90", "8": "0.70", "9": "0.55", "10": "0.45",
+    "11": "0.40", "12": "0.45", "13": "0.40", "14": "0.40", "15": "0.50", "16": "0.65", "17": "0.60"
+  },
+  "day_factor": {"0": "1.05", "1": "0.90", "2": "0.90", "3": "0.95", "4": "1.00", "5": "1.15", "6": "0.60"},
+  "weights": {"congestion": "0.6", "freshness": "0.4"},
+  "perishability_weight": {"high": "1.0", "medium": "0.5", "low": "0.2", "none": "0"},
+  "commodity_perishability": {
+    "tomato": "high", "leafy": "high", "rape": "high", "covo": "high", "spinach": "high", "lettuce": "high",
+    "banana": "high", "mango": "high", "fish": "high", "milk": "high",
+    "potato": "medium", "onion": "medium", "cabbage": "medium", "carrot": "medium", "butternut": "medium",
+    "pumpkin": "medium", "orange": "medium", "apple": "medium", "egg": "medium",
+    "maize": "low", "mealie": "low", "rice": "low", "bean": "low", "groundnut": "low", "sorghum": "low",
+    "millet": "low", "wheat": "low", "flour": "low", "cowpea": "low",
+    "oil": "none", "sugar": "none", "salt": "none", "soap": "none"
+  },
+  "default_perishability": "medium",
+  "band_max_age_days": 45
+}

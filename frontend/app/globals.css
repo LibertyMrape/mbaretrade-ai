@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * MbareTrade AI tokens, navy and mint palette (see docs/design/frontend-design.md).
+ * Fonts are self-hosted through @fontsource-variable packages imported in app/layout.tsx.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #f6f8fb;
+  --foreground: #0b1b3f;
+  --card: #ffffff;
+  --card-foreground: #0b1b3f;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b3f;
+  --primary: #072c88;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #0b1b3f;
+  --muted: #eef2f7;
+  --muted-foreground: #4b5876;
+  --accent: #e8eef9;
+  --accent-foreground: #072c88;
+  --destructive: #c0362c;
+  --border: #dce2ec;
+  --input: #c9d2e0;
+  --ring: #072c88;
+
+  /* Domain colours */
+  --agent: #072c88; /* the agent's side */
+  --you: #475569; /* your side: neutral slate */
+  --deal: #14e0a1; /* brand mint: deal stamp fill, always with ink text */
+  --deal-foreground: #0b1b3f;
+  --deal-text: #04694c; /* mint family dark enough for text on light grounds */
+  --deal-wash: #e3faf2;
+
+}
+
+.dark {
+  --background: #080c14;
+  --foreground: #edf2fb;
+  --card: #0e1422;
+  --card-foreground: #edf2fb;
+  --popover: #0e1422;
+  --popover-foreground: #edf2fb;
+  --primary: #14e0a1;
+  --primary-foreground: #04122e;
+  --secondary: #151e30;
+  --secondary-foreground: #edf2fb;
+  --muted: #151e30;
+  --muted-foreground: #8f9db8;
+  --accent: #182338;
+  --accent-foreground: #edf2fb;
+  --destructive: #f97066;
+  --border: #1e293d;
+  --input: #27354f;
+  --ring: #14e0a1;
+
+  /* In dark mode the agent's lane is lifted indigo-blue, never colliding with brand mint. */
+  --agent: #8eaaff;
+  --you: #9aa9c1;
+  --deal: #14e0a1;
+  --deal-foreground: #04122e;
+  --deal-text: #14e0a1;
+  --deal-wash: #0c2c2b;
+
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-agent: var(--agent);
+  --color-you: var(--you);
+  --color-deal: var(--deal);
+  --color-deal-foreground: var(--deal-foreground);
+  --color-deal-text: var(--deal-text);
+  --color-deal-wash: var(--deal-wash);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Type scale (ratio ~1.25 on 16px), expressive at the top end for prices. */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1rem;
+  --text-price-sm: 1.75rem;
+  --text-price-sm--line-height: 1;
+  --text-price: 2.75rem;
+  --text-price--line-height: 1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  /* Keyboard focus is always visible, on every surface. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Money: tabular figures everywhere a price appears. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+
+/* Big prices: tight tracking, Inter's display optical size. */
+.price {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* The orchestrated motion: rail markers slide to a new price. */
+.rail-slide {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-slide {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

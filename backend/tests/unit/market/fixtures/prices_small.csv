@@ -1,0 +1,12 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.30,0.30
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Retail,ZWL,25.00,0.30
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Rice,52,KG,actual,Retail,USD,abc,
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Sugar,53,KG,actual,Retail,USD,-1,
+2020-01-15,Harare,Harare,,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.31,0.31
+2020-13-45,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.31,0.31
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.30,0.30
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,oil and fats,Oil (vegetable),60,L,actual,Retail,USD,1.5,1.5
+2020-01-15,Harare,Harare,Mbare,708,-17.86,31.04,non-food,Toothpaste,70,100 ML,actual,Retail,USD,0.845,0.845
+2020-02-15,Harare,Harare, Mbare ,708,-17.86,31.04,cereals and tubers,  Maize ,51,kg,actual,Retail,usd,0.32,0.32
+2020-02-15,Harare,Harare,Mbare,708,-17.86,31.04,cereals and tubers,Maize,51,KG,actual,Wholesale,USD,0.20,0.20

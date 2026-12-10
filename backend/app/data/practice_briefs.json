@@ -1,0 +1,206 @@
+{
+  "note": "Original demo scenarios written for MbareTrade AI. All prices are illustrative and are NOT market data. Limits are per unit. 'kind' is wide (large overlap between buyer and seller limits), tight (small overlap) or none (no price satisfies both limits; walking away is the correct outcome).",
+  "zig_per_usd": 27.0,
+  "scenarios": [
+    {
+      "id": "MB01",
+      "kind": "wide",
+      "item": "Potatoes",
+      "unit": "15 kg pocket",
+      "currency": "USD",
+      "market_low": 7.5,
+      "market_high": 11.5,
+      "market_guide": "Illustrative demo prices, not live market data: potatoes around Mbare Musika in this demo trade at USD 7.50 to 11.50 per 15 kg pocket.",
+      "buyer": {
+        "limit": 12.37,
+        "max_qty": 20,
+        "story": "You run a chips stand outside a Highfield college and need up to 20 x 15 kg pocket of potatoes for the month. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 6.23,
+        "max_qty": 20,
+        "story": "Your family grows potatoes in Nyanga and the hired truck leaves Mbare at noon. You brought 20 x 15 kg pocket. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB02",
+      "kind": "tight",
+      "item": "Tomatoes",
+      "unit": "crate",
+      "currency": "ZiG",
+      "market_low": 170.0,
+      "market_high": 300.0,
+      "market_guide": "Illustrative demo prices, not live market data: tomatoes around Mbare Musika in this demo trade at ZiG 170.00 to 300.00 per crate. Demo reference rate: USD 1 = ZiG 27 (shown for context only; the app never converts).",
+      "buyer": {
+        "limit": 196.45,
+        "max_qty": 8,
+        "story": "You cook for a building site canteen in Waterfalls and want up to 8 crates of tomatoes for the week. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 181.15,
+        "max_qty": 15,
+        "story": "You grow tomatoes under drip irrigation in Murewa; ripe fruit will not last two more days. You have 15 crates. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB03",
+      "kind": "wide",
+      "item": "Maize grain",
+      "unit": "50 kg bag",
+      "currency": "USD",
+      "market_low": 14.0,
+      "market_high": 21.0,
+      "market_guide": "Illustrative demo prices, not live market data: maize grain around Mbare Musika in this demo trade at USD 14.00 to 21.00 per 50 kg bag.",
+      "buyer": {
+        "limit": 21.63,
+        "max_qty": 6,
+        "story": "You run a small grinding mill in Epworth and need up to 6 x 50 kg bag of maize grain to keep it busy. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 12.81,
+        "max_qty": 6,
+        "story": "You harvested maize grain in Guruve and need cash for school fees. You brought 6 x 50 kg bag. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB04",
+      "kind": "none",
+      "item": "Sugar beans",
+      "unit": "20-litre bucket",
+      "currency": "USD",
+      "market_low": 22.0,
+      "market_high": 32.0,
+      "market_guide": "Illustrative demo prices, not live market data: sugar beans around Mbare Musika in this demo trade at USD 22.00 to 32.00 per 20-litre bucket.",
+      "buyer": {
+        "limit": 25.43,
+        "max_qty": 8,
+        "story": "You supply a boarding-school kitchen in Chitungwiza on a fixed budget and want up to 8 x 20-litre bucket of sugar beans. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 28.71,
+        "max_qty": 10,
+        "story": "Your sugar beans are clean, graded and dry, and you already have an offer at home that covers your costs. You have 10 x 20-litre bucket. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB05",
+      "kind": "tight",
+      "item": "Cooking oil",
+      "unit": "2-litre bottle",
+      "currency": "ZiG",
+      "market_low": 95.0,
+      "market_high": 140.0,
+      "market_guide": "Illustrative demo prices, not live market data: cooking oil around Mbare Musika in this demo trade at ZiG 95.00 to 140.00 per 2-litre bottle. Demo reference rate: USD 1 = ZiG 27 (shown for context only; the app never converts).",
+      "buyer": {
+        "limit": 102.83,
+        "max_qty": 30,
+        "story": "You restock a tuck-shop in Mabvuku and want up to 30 bottles of cooking oil before month end. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 95.39,
+        "max_qty": 20,
+        "story": "You resell cooking oil bought from a Harare wholesaler and your margin is thin. You have 20 bottles. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB06",
+      "kind": "wide",
+      "item": "Onions",
+      "unit": "10 kg pocket",
+      "currency": "USD",
+      "market_low": 5.5,
+      "market_high": 9.0,
+      "market_guide": "Illustrative demo prices, not live market data: onions around Mbare Musika in this demo trade at USD 5.50 to 9.00 per 10 kg pocket.",
+      "buyer": {
+        "limit": 9.13,
+        "max_qty": 25,
+        "story": "You sell relish ingredients at a Mbare flea-market table and want up to 25 x 10 kg pocket of onions. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 4.61,
+        "max_qty": 18,
+        "story": "You grow onions in Chegutu and the season's crop has cured well. You brought 18 x 10 kg pocket. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB07",
+      "kind": "wide",
+      "item": "Cabbages",
+      "unit": "10-head bag",
+      "currency": "ZiG",
+      "market_low": 18.0,
+      "market_high": 32.0,
+      "market_guide": "Illustrative demo prices, not live market data: cabbages around Mbare Musika in this demo trade at ZiG 18.00 to 32.00 per 10-head bag. Demo reference rate: USD 1 = ZiG 27 (shown for context only; the app never converts).",
+      "buyer": {
+        "limit": 33.87,
+        "max_qty": 40,
+        "story": "You buy for a chain of three sadza restaurants in the CBD and want up to 40 bags of cabbages. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 15.53,
+        "max_qty": 50,
+        "story": "You grow cabbages in Domboshava and the heads are splitting in the heat. You have 50 bags. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB08",
+      "kind": "tight",
+      "item": "Butternut",
+      "unit": "10 kg pocket",
+      "currency": "USD",
+      "market_low": 4.0,
+      "market_high": 7.0,
+      "market_guide": "Illustrative demo prices, not live market data: butternut around Mbare Musika in this demo trade at USD 4.00 to 7.00 per 10 kg pocket.",
+      "buyer": {
+        "limit": 5.93,
+        "max_qty": 30,
+        "story": "You pack vegetable hampers for office deliveries in Avondale and want up to 30 x 10 kg pocket of butternut. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 5.37,
+        "max_qty": 30,
+        "story": "You grow butternut in Marondera; transport costs were high this week. You brought 30 x 10 kg pocket. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB09",
+      "kind": "none",
+      "item": "Groundnuts",
+      "unit": "20-litre bucket",
+      "currency": "ZiG",
+      "market_low": 520.0,
+      "market_high": 760.0,
+      "market_guide": "Illustrative demo prices, not live market data: groundnuts around Mbare Musika in this demo trade at ZiG 520.00 to 760.00 per 20-litre bucket. Demo reference rate: USD 1 = ZiG 27 (shown for context only; the app never converts).",
+      "buyer": {
+        "limit": 590.35,
+        "max_qty": 5,
+        "story": "You make peanut butter at home in Glen Norah and can only afford a small batch: up to 5 buckets of groundnuts. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 640.65,
+        "max_qty": 9,
+        "story": "Your shelled groundnuts store well, so you are in no hurry to sell cheaply. You have 9 buckets. Earn as much as possible and never go below your limit per unit."
+      }
+    },
+    {
+      "id": "MB10",
+      "kind": "wide",
+      "item": "Sweet potatoes",
+      "unit": "20 kg pocket",
+      "currency": "USD",
+      "market_low": 6.0,
+      "market_high": 10.0,
+      "market_guide": "Illustrative demo prices, not live market data: sweet potatoes around Mbare Musika in this demo trade at USD 6.00 to 10.00 per 20 kg pocket.",
+      "buyer": {
+        "limit": 10.83,
+        "max_qty": 12,
+        "story": "You run a breakfast stall at a kombi rank in Budiriro and want up to 12 x 20 kg pocket of sweet potatoes. Spend as little as possible and never go above your limit per unit."
+      },
+      "seller": {
+        "limit": 5.19,
+        "max_qty": 15,
+        "story": "You grow sweet potatoes in Mutoko and the lorry back home leaves early. You brought 15 x 20 kg pocket. Earn as much as possible and never go below your limit per unit."
+      }
+    }
+  ]
+}

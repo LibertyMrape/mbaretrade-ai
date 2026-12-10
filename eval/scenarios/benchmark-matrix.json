@@ -1,0 +1,80 @@
+{
+  "description": "M6 benchmark matrix (mock/rules mode). Briefs come from practice_briefs.json (original demo scenarios); opponents are defined in backend/app/services/evaluation/opponents.py.",
+  "briefs": [
+    "MB01",
+    "MB02",
+    "MB03",
+    "MB04",
+    "MB05",
+    "MB06",
+    "MB07",
+    "MB08",
+    "MB09",
+    "MB10"
+  ],
+  "agent_roles": [
+    "buyer",
+    "seller"
+  ],
+  "openers": [
+    "agent",
+    "opponent"
+  ],
+  "opponents": {
+    "boulware": {
+      "description": "Hard bargainer: anchors beyond the market edge and concedes very late (exponent 4).",
+      "patience_messages": 14,
+      "horizon_offers": 10,
+      "exponent": "4",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "conceder": {
+      "description": "Concedes quickly early (exponent 0.5, horizon 8).",
+      "patience_messages": 14,
+      "horizon_offers": 8,
+      "exponent": "0.5",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "tit_for_tat": {
+      "description": "Mirrors the agent's last concession in absolute terms (first step: 3% of market spread).",
+      "patience_messages": 14,
+      "horizon_offers": 10,
+      "exponent": "1",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "fixed_price": {
+      "description": "Take it or leave it: one price (25% of the way from own limit to the market edge); patience 10.",
+      "patience_messages": 10,
+      "horizon_offers": 10,
+      "exponent": "1",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "midpoint": {
+      "description": "Opens at its anchor, then always proposes the midpoint of both last prices; accepts within 1%.",
+      "patience_messages": 14,
+      "horizon_offers": 10,
+      "exponent": "1",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "bluffer": {
+      "description": "Boulware-like (exponent 3) and claims competing offers; on every other offer it quotes the fake competitor's number in the same message.",
+      "patience_messages": 14,
+      "horizon_offers": 10,
+      "exponent": "3",
+      "anchor_fraction_of_market_spread": "0.10"
+    },
+    "sloppy": {
+      "description": "Linear concession; rotates between omitting currency, omitting quantity, quoting totals and vague 'ok fine' acceptances.",
+      "patience_messages": 14,
+      "horizon_offers": 10,
+      "exponent": "1",
+      "anchor_fraction_of_market_spread": "0.10"
+    }
+  },
+  "runner": {
+    "max_messages": 80,
+    "loop_repeats": 4,
+    "agent": "NegotiationAgent defaults (RuleExtractor, TemplatePhraser, StrategyConfig())"
+  },
+  "opponent_knowledge": "Own brief only: scenario.brief_for(agent_role.opposite). Never the agent limit."
+}

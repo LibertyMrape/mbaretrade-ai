@@ -1,0 +1,10 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
+2020-01-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.28,0.28
+2020-02-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.29,0.29
+2020-03-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.30,0.30
+2020-04-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.31,0.31
+2020-05-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.32,0.32
+2020-06-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,1.20,1.20
+2020-07-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,1.21,1.21
+2020-08-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.07,0.07
+2020-09-15,Harare,Harare,Mbare,708,,,cereals and tubers,Maize,51,KG,actual,Retail,USD,0.08,0.08
